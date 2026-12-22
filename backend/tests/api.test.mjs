@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { computeMatchScores, evaluateVisaAudit, generateTailoredSop } from "../src/utils/scoring.js";
+import { hashPassword, signToken, verifyPassword, verifyToken } from "../src/utils/auth.js";
 
 test("computeMatchScores rewards strong CGPA and zero-tuition scholarship", () => {
   const student = {
@@ -63,4 +64,20 @@ test("generateTailoredSop incorporates student highlights and university", () =>
   assert.match(sop.content, /Ayesha Tariq/);
   assert.match(sop.content, /Urdu NLP transformer/);
   assert.match(sop.content, /TUM/);
+});
+
+test("hashPassword and verifyPassword validate matching passwords and reject wrong ones", () => {
+  const hash = hashPassword("ScholarPass123");
+  assert.ok(hash.includes(":"));
+  assert.equal(verifyPassword("ScholarPass123", hash), true);
+  assert.equal(verifyPassword("WrongPass", hash), false);
+});
+
+test("signToken and verifyToken round-trip payload and reject tampered tokens", () => {
+  const token = signToken({ sub: "user-123", email: "test@nu.edu.pk", role: "student" });
+  const decoded = verifyToken(token);
+  assert.equal(decoded.sub, "user-123");
+  assert.equal(decoded.email, "test@nu.edu.pk");
+  assert.equal(decoded.role, "student");
+  assert.equal(verifyToken(`${token}tampered`), null);
 });

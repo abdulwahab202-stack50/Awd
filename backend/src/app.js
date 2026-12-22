@@ -7,7 +7,9 @@ import { Application } from "./models/Application.js";
 import { SOPDocument } from "./models/SOPDocument.js";
 import { Student } from "./models/Student.js";
 import { University } from "./models/University.js";
+import { User } from "./models/User.js";
 import { VisaAudit } from "./models/VisaAudit.js";
+import { hashPassword, requireAuth, signToken, verifyPassword } from "./utils/auth.js";
 import { computeMatchScores, evaluateVisaAudit, generateTailoredSop } from "./utils/scoring.js";
 
 export function createApp() {
@@ -32,6 +34,84 @@ export function createApp() {
     }
     return json;
   };
+
+  // ---------- AUTHENTICATION (SIGN UP / LOGIN / SESSION) ----------
+  app.post(
+    "/api/auth/signup",
+    asyncHandler(async (req, res) => {
+      const fullName = typeof req.body.full_name === "string" ? req.body.full_name.trim() : "";
+      const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+      const password = typeof req.body.password === "string" ? req.body.password : "";
+      const role = req.body.role === "counselor" ? "counselor" : "student";
+
+      if (fullName.length < 2) {
+        return res.status(400).json({ detail: "Full name must be at least 2 characters." });
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({ detail: "Please enter a valid email address." });
+      }
+      if (password.length < 6) {
+        return res.status(400).json({ detail: "Password must be at least 6 characters." });
+      }
+
+      const existing = await User.findOne({ email });
+      if (existing) {
+        return res.status(409).json({ detail: "An account with this email already exists." });
+      }
+
+      const user = await User.create({
+        full_name: fullName,
+        email,
+        password_hash: hashPassword(password),
+        role,
+      });
+
+      const token = signToken({ sub: String(user._id), email: user.email, role: user.role });
+      await logAgent(
+        "Counselor Agent",
+        "User Signed Up",
+        `Registered new ${role} account for ${user.full_name} (${user.email}).`
+      );
+
+      res.status(201).json({ token, user: user.toJSON() });
+    })
+  );
+
+  app.post(
+    "/api/auth/login",
+    asyncHandler(async (req, res) => {
+      const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+      const password = typeof req.body.password === "string" ? req.body.password : "";
+
+      if (!email || !password) {
+        return res.status(400).json({ detail: "Email and password are required." });
+      }
+
+      const user = await User.findOne({ email });
+      if (!user || !verifyPassword(password, user.password_hash)) {
+        return res.status(401).json({ detail: "Invalid email or password." });
+      }
+
+      const token = signToken({ sub: String(user._id), email: user.email, role: user.role });
+      res.json({ token, user: user.toJSON() });
+    })
+  );
+
+  app.get(
+    "/api/auth/me",
+    requireAuth,
+    asyncHandler(async (req, res) => {
+      const user = await User.findById(req.user.sub);
+      if (!user) {
+        return res.status(401).json({ detail: "Session user no longer exists." });
+      }
+      res.json({ user: user.toJSON() });
+    })
+  );
+
+  app.post("/api/auth/logout", (_req, res) => {
+    res.json({ ok: true });
+  });
 
   // ---------- HEALTH & MONGODB CONNECTIVITY ----------
   app.get(

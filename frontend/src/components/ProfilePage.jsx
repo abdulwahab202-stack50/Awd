@@ -84,20 +84,10 @@ export default function ProfilePage({
             return (
               <div
                 key={s.id}
+                className={`student-item ${isActive ? "active" : ""}`}
                 onClick={() => {
                   setMode("edit");
                   onSelectStudent(s.id);
-                }}
-                style={{
-                  padding: "12px 14px",
-                  borderRadius: "10px",
-                  border: isActive ? "2px solid var(--primary)" : "1px solid var(--border)",
-                  background: isActive ? "#ecfdf5" : "#ffffff",
-                  cursor: "pointer",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: "10px",
                 }}
               >
                 <div>

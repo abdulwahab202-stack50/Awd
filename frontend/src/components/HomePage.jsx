@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowRight, Bot, CheckCircle2, Database, FileText, GraduationCap, ShieldCheck } from "lucide-react";
+import { ArrowRight, Award, Bot, CheckCircle2, Database, FileText, GraduationCap, ShieldCheck, UserCheck } from "lucide-react";
 
 const PROBLEMS_SOLUTIONS = [
   {
@@ -54,9 +54,16 @@ export default function HomePage({ health, activeStudent, applications, sops, vi
 
       <div className="grid-4">
         <div className="stat-card">
-          <div className="stat-label">Active Student</div>
-          <div className="stat-value" style={{ fontSize: "1.15rem" }}>
-            {activeStudent ? activeStudent.full_name : "None"}
+          <div className="stat-top">
+            <div>
+              <div className="stat-label">Active Student</div>
+              <div className="stat-value" style={{ fontSize: "1.15rem", marginTop: "6px" }}>
+                {activeStudent ? activeStudent.full_name : "None"}
+              </div>
+            </div>
+            <div className="stat-icon-box">
+              <UserCheck size={17} />
+            </div>
           </div>
           <div className="stat-foot">
             {activeStudent
@@ -66,26 +73,47 @@ export default function HomePage({ health, activeStudent, applications, sops, vi
         </div>
 
         <div className="stat-card">
-          <div className="stat-label">Shortlisted Matches</div>
-          <div className="stat-value">{applications.length}</div>
-          <div className="stat-foot">Saved in MongoDB `applications`</div>
+          <div className="stat-top">
+            <div>
+              <div className="stat-label">Shortlisted Matches</div>
+              <div className="stat-value" style={{ marginTop: "6px" }}>{applications.length}</div>
+            </div>
+            <div className="stat-icon-box warm">
+              <Award size={17} />
+            </div>
+          </div>
+          <div className="stat-foot">MongoDB applications</div>
         </div>
 
         <div className="stat-card">
-          <div className="stat-label">Saved SOP Drafts</div>
-          <div className="stat-value">{sops.length}</div>
-          <div className="stat-foot">Saved in MongoDB `sopdocuments`</div>
+          <div className="stat-top">
+            <div>
+              <div className="stat-label">Saved SOP Drafts</div>
+              <div className="stat-value" style={{ marginTop: "6px" }}>{sops.length}</div>
+            </div>
+            <div className="stat-icon-box">
+              <FileText size={17} />
+            </div>
+          </div>
+          <div className="stat-foot">MongoDB sopdocuments</div>
         </div>
 
         <div className="stat-card">
-          <div className="stat-label">MongoDB Status</div>
-          <div className="stat-value" style={{ fontSize: "1.15rem" }}>
-            {health?.status === "connected" ? "Connected" : "Offline"}
+          <div className="stat-top">
+            <div>
+              <div className="stat-label">MongoDB Status</div>
+              <div className="stat-value" style={{ fontSize: "1.15rem", marginTop: "6px" }}>
+                {health?.status === "connected" ? "Connected" : "Offline"}
+              </div>
+            </div>
+            <div className="stat-icon-box">
+              <Database size={17} />
+            </div>
           </div>
           <div className="stat-foot">
             {health?.status === "connected"
-              ? `${health.total_records} total docs · ${health.db_latency_ms} ms`
-              : "Start local MongoDB & Express server"}
+              ? `${health.total_records} docs · ${health.db_latency_ms} ms`
+              : "Start local MongoDB"}
           </div>
         </div>
       </div>
