@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScholarPilot — One-Page Project Proposal</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 10mm 12mm;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: #111827;
+      background: #f3f4f6;
+      line-height: 1.38;
+      font-size: 9.5pt;
+    }
+    .toolbar {
+      max-width: 210mm;
+      margin: 12px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 8px;
+      font-size: 9pt;
+    }
+    .toolbar button {
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      margin: 10px auto 24px;
+      background: #ffffff;
+      padding: 11mm 13mm;
+      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+    header {
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1e3a8a;
+      background: #dbeafe;
+      padding: 2px 7px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    h1 {
+      font-size: 13.5pt;
+      color: #0f172a;
+      line-height: 1.22;
+      margin-bottom: 4px;
+    }
+    .meta {
+      font-size: 8.5pt;
+      color: #475569;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    h2 {
+      font-size: 10pt;
+      color: #1e3a8a;
+      border-left: 3px solid #2563eb;
+      padding-left: 6px;
+      margin: 8px 0 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    p {
+      margin-bottom: 4px;
+      text-align: justify;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 4px 0 6px;
+      font-size: 8.4pt;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    ul {
+      padding-left: 15px;
+      margin-bottom: 4px;
+    }
+    li {
+      margin-bottom: 2.5px;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 5px;
+      padding: 6px 8px;
+    }
+    .footer-sign {
+      margin-top: 8px;
+      padding-top: 6px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.2pt;
+      color: #475569;
+    }
+    @media print {
+      body {
+        background: #fff;
+      }
+      .toolbar {
+        display: none;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 100%;
+        min-height: auto;
+        max-height: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span><strong>ScholarPilot</strong> — Single-Page A4 Project Proposal (Edit placeholders in HTML or print directly)</span>
+    <button onclick="window.print()">Print / Save as 1-Page PDF</button>
+  </div>
+
+  <div class="page">
+    <header>
+      <div class="badge">Semester Project Proposal (Single Page)</div>
+      <h1>ScholarPilot: An Autonomous Multi-Agent System for Global Higher Education Admission, SOP Generation, and Visa Guidance</h1>
+      <div class="meta">
+        <span><strong>Course:</strong> [Course Name / Code]</span>
+        <span><strong>Instructor:</strong> [Professor Name]</span>
+        <span><strong>Department:</strong> Computer Science (BSCS)</span>
+        <span><strong>Date:</strong> December 2026</span>
+      </div>
+    </header>
+
+    <h2>1. Team Members (3–4 Students) &amp; Work Division</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 4%;">#</th>
+          <th style="width: 22%;">Student Name</th>
+          <th style="width: 16%;">Roll / Reg. No.</th>
+          <th style="width: 58%;">Primary Responsibilities &amp; Module Ownership</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>[Member 1 Name]</td>
+          <td>[Roll No. 1]</td>
+          <td><strong>MERN Backend &amp; MongoDB:</strong> Node.js + Express.js REST APIs, Mongoose ODM schemas (6 collections), Eligibility &amp; Probability Engine.</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>[Member 2 Name]</td>
+          <td>[Roll No. 2]</td>
+          <td><strong>Frontend &amp; Human-in-the-Loop UI:</strong> React + Vite dashboard, Student Profile CRUD, University Shortlist Manager, SOP Editor, Live DB Inspector.</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>[Member 3 Name]</td>
+          <td>[Roll No. 3]</td>
+          <td><strong>Custom AI/ML Training:</strong> Curating HEC rules, visa policy &amp; SOP datasets; QLoRA/DPO fine-tuning of SLM; XGBoost Admission &amp; Visa probability scoring.</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>[Member 4 Name]</td>
+          <td>[Roll No. 4]</td>
+          <td><strong>Web Automation &amp; Visa Auditor:</strong> Playwright portal auto-fill (with student review gate), Bank/Tax financial auditor &amp; Mock Visa Interview simulator.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Problem Statement &amp; Motivation</h2>
+    <p>
+      Every year, thousands of Pakistani graduates spend millions of rupees on study-abroad consultants who recommend <strong>commission-driven universities</strong> rather than true merit matches. Students additionally suffer high rejection rates from <strong>generic AI-generated SOPs</strong>, manual errors while filling international admission portals, and <strong>high student visa refusal rates</strong> caused by unverified bank statements, missing tax/home-ties documents, and lack of mock interview preparation.
+    </p>
+
+    <div class="grid-2">
+      <div>
+        <h2>3. Multi-Agent System Architecture</h2>
+        <div class="box">
+          <ul>
+            <li><strong>1. Counselor Agent:</strong> Extracts student profile (CGPA, IELTS/PTE, budget in PKR, gap years, HEC equivalency) with Urdu/English support.</li>
+            <li><strong>2. University &amp; Scholarship Hunter:</strong> Recommends merit-fit universities &amp; scholarships (DAAD, Chevening, Fulbright, Erasmus) via GraphRAG &amp; live deadlines.</li>
+            <li><strong>3. Document &amp; SOP Crafter:</strong> Generates tailored, plagiarism-safe SOPs grounded in student projects and academic record.</li>
+            <li><strong>4. Auto-Apply Web Agent:</strong> Pre-fills portal forms via Playwright with a mandatory <em>Human-in-the-Loop</em> approval screen before submission.</li>
+            <li><strong>5. Visa &amp; Mock-Interview Agent:</strong> Audits closing bank balance, FBR tax returns, and home ties, and conducts mock visa officer interviews.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <h2>4. Custom AI/ML Training (Beyond API Wrappers)</h2>
+        <div class="box">
+          <ul>
+            <li><strong>Custom Fine-Tuned SLM (Llama-3-8B / Qwen-2.5-7B):</strong> Trained using <strong>QLoRA + DPO</strong> on Pakistani HEC equivalency rules, visa policies (UK, Germany, Australia, USA, Italy), and 1,000+ successful SOPs to eliminate hallucinations.</li>
+            <li><strong>Custom Ranking / Probability ML Model:</strong> <strong>XGBoost / Neural Collaborative Filtering</strong> tabular model predicting <em>Admission Probability (%)</em> and <em>Visa Success Probability (%)</em> from CGPA, IELTS, budget, and gap years.</li>
+          </ul>
+          <h2 style="margin-top: 6px;">5. Tech Stack (MERN) &amp; Database Design</h2>
+          <ul>
+            <li><strong>Frontend:</strong> React 18, Vite, Lucide Icons (Interactive SPA)</li>
+            <li><strong>Backend &amp; DB:</strong> Node.js, Express.js, MongoDB + Mongoose (<code>students</code>, <code>universities</code>, <code>applications</code>, <code>sop_documents</code>, <code>visa_audits</code>, <code>agent_logs</code>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <h2>6. Mid-Semester Checkpoint Status (Frontend &amp; Database Connectivity — Dec 7–12)</h2>
+    <p>
+      For the mid-semester evaluation, the team has implemented the complete <strong>MERN Stack (MongoDB, Express.js, React, Node.js)</strong> application. The React + Vite frontend connects via Express REST APIs to a persistent <strong>MongoDB database</strong>, seeded with Pakistani student profiles and global scholarships, supporting end-to-end CRUD, merit &amp; visa probability matching, SOP drafting &amp; versioning, financial visa auditing, and a real-time MongoDB Inspector.
+    </p>
+
+    <div class="footer-sign">
+      <span>Submitted by: ___________________________ (Group Lead)</span>
+      <span>Approved by: ___________________________ (Course Instructor)</span>
+    </div>
+  </div>
+</body>
+</html>
